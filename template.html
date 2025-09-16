@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{班级名称}} - 心理问卷数据分析报告</title>
+    <style>
+        :root {
+            --primary-color: #7da4da;      /* 淡蓝色 */
+            --secondary-color: #f8fafc;    /* 浅灰背景 */
+            --dimension-color: #64748b;    /* 蓝灰（维度标题） */
+            --variable-color: #475569;     /* 深蓝灰（变量标题） */
+            --text-color: #334155;         /* 深灰文本 */
+            --border-color: #e2e8f0;       /* 浅灰边框 */
+        }
+        
+        body {
+            font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .section {
+            background-color: var(--secondary-color);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .dimension-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 3rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .dimension-section h2 {
+            color: var(--dimension-color);
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid var(--dimension-color);
+            padding-bottom: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .dimension-conclusion {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--dimension-color);
+        }
+
+        .dimension-conclusion p {
+            margin: 0;
+            color: var(--dimension-color);
+        }
+
+        .variable-section {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .variable-section h3 {
+            color: var(--variable-color);
+            margin-top: 0;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--variable-color);
+            padding-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 0.75rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .data-table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .data-table tr:first-child td {
+            background-color: #f8f9fa;
+        }
+
+        .trend-info {
+            background-color: #fff;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .trend-info p {
+            margin: 0.5rem 0;
+            color: var(--text-color);
+        }
+
+        .chart-image {
+            text-align: center;
+            margin-top: 2rem;
+            max-width: 100%;
+            overflow-x: auto;
+        }
+
+        .chart-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            display: block;
+            margin: 0 auto;
+        }
+
+        @media print {
+            .chart-image img {
+                max-width: 100%;
+                page-break-inside: avoid;
+            }
+            
+            .dimension-section {
+                page-break-inside: avoid;
+            }
+            
+            .variable-section {
+                page-break-inside: avoid;
+            }
+        }
+
+        .notice-section {
+            background-color: #fff8dc;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-left: 4px solid #ffd700;
+        }
+
+        .notice-section h2 {
+            color: #8b4513;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #ffd700;
+            padding-bottom: 0.5rem;
+        }
+
+        .notice-section h3 {
+            color: #a0522d;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .notice-content {
+            padding: 1rem;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 4px;
+        }
+
+        .notice-content p {
+            margin: 0.8rem 0;
+            text-align: justify;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>{{班级名称}} - 心理问卷数据分析报告</h1>
+        <p>报告生成日期：{{生成日期}}</p>
+    </div>
+
+    <div class="container">
+        <div class="notice-section">
+            <h2>注意事项</h2>
+            <div class="notice-content">
+                <p>为了保证测评的准确性与科学性，尤其是为了确保测评最终能够有益于学校与学生的发展，请学校相关工作者务必认真阅读本注意事项，在使用本调查报告时遵守以下原则。</p>
+                
+                <h3>一、保密原则</h3>
+                <p>保密原则是此次测验的一项基本原则，所有受测者的个人信息受到国家法律和专业伦理规范的保护和约束，信息泄露会对相关班级和个人产生消极后果。因科研需要使用时，应隐去那些可能据以辨认受测者的有关信息。因此，本调查仅提供在不同维度上家长和学生的整体情况，报告的使用者和管理者应注意承担相应的保密职责。</p>
+                
+                <h3>二、结果解释</h3>
+                <p>心理测试只是一定程度上反映受测者在所测内容上的现状特点，不排除被试是否认真作答、某些偶然因素、突发事件等因素的干扰，因此不能以本测试作为唯一或绝对的评定依据，更不可以根据测试结果给家长或学生贴标签。结果解释需谨慎，尽量由具备相关专业背景的人员来解读，以发展的眼光来看待学生的心理问题，通过教育引导、咨询辅导等方式帮助有需要的家长和/或学生。</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>维度分析结果</h2>
+            {{维度组数据}}
+        </div>
+    </div>
+</body>
+</html> 
